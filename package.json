@@ -1,0 +1,11 @@
+{
+  "name": "scene-render",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Turns an HTML scene into a video, one exact frame at a time",
+  "license": "MIT",
+  "bin": { "scene-render": "scene-render.mjs" },
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test" }
+}

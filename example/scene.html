@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Example scene</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #f4efe4; }
+  svg { display: block; width: 100vw; height: 100vh; }
+  text { font: 700 34px/1 ui-monospace, Menlo, Consolas, monospace; fill: #1f2a2e; }
+</style>
+<svg viewBox="0 0 960 540">
+  <g id="balls"></g>
+  <line x1="80" x2="880" y1="430" y2="430" stroke="#1f2a2e" stroke-width="3"/>
+  <text x="80" y="490" id="clock"></text>
+</svg>
+<script>
+  // Every value comes from t alone. Nothing is remembered between frames, so any frame can be drawn on its own.
+  const COLORS = ['#d9482b', '#e59a1c', '#2f7f79', '#27496d', '#8a3b5c'];
+  window.duration = 4;
+  window.seek = (t) => {
+    document.getElementById('balls').innerHTML = COLORS.map((color, i) => {
+      const beat = (t * (1 + i * 0.25)) % 1, height = 4 * beat * (1 - beat);
+      const squash = Math.max(0, 1 - Math.min(beat, 1 - beat) / 0.08) * 0.28;
+      const rx = 46 * (1 + squash), ry = 46 * (1 - squash);
+      return `<ellipse cx="${160 + i * 160}" cy="${430 - ry - height * 270}" rx="${rx}" ry="${ry}" fill="${color}"/>`;
+    }).join('');
+    document.getElementById('clock').textContent = t.toFixed(2) + ' s';
+  };
+</script>
